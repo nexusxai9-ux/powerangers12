@@ -1,3 +1,15 @@
 {
-  "browser": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+  "browser": "chrome",
+  "wake_word": "nexus",
+  "wake_word_aliases": [],
+  "agent_enabled": true,
+  "omniroute_base_url": "http://localhost:20128/v1", 
+  "omniroute_api_key": "sk-3a34f26eeac417d4-44c2c3-8a091088",
+  "omniroute_model": "mistral/mistral-medium-3-5",
+  "session_timeout": 30,
+  "volume_step": 10,
+  "brightness_step": 10,
+  "tts_rate": 165,
+  "tts_voice": "",
+  "unlock_password": ""
 }

@@ -257,4 +257,16 @@ class Nexus:
 
 if __name__ == "__main__":
     multiprocessing.freeze_support()  # required for a frozen/packaged .exe on Windows
-    Nexus().run()
+    nexus = Nexus()
+
+    if nexus.cfg.get("avatar_enabled", True):
+        try:
+            from avatar_ui import run_avatar_with_nexus
+            # Qt owns the main thread; Nexus's listen/route loop runs on a
+            # background thread inside this call.
+            run_avatar_with_nexus(nexus)
+        except Exception as e:
+            print(f"[MAIN] Avatar UI unavailable ({e}). Running voice-only.")
+            nexus.run()
+    else:
+        nexus.run()

@@ -25,9 +25,11 @@ DEFAULT_CONFIG = {
     "browser": None,           # path to Edge (or other) .exe, optional
     "wake_word": "nexus",
     "wake_word_aliases": [],   # extra phrases that also wake Nexus (e.g. mic mishears) — empty means ONLY "nexus" wakes it
-    "agent_enabled": True,     # use the OpenRouter agent for anything the fast keyword path doesn't catch
-    "openrouter_api_key": "",  # get one at https://openrouter.ai/keys
-    "openrouter_model": "openai/gpt-4o-mini",  # any OpenRouter model id that supports tool calling
+    "agent_enabled": True,     # use the OmniRoute agent for anything the fast keyword path doesn't catch
+    "omniroute_base_url": "http://cloud.omniroute.online/v1",  # or "http://localhost:20128/v1" for a local OmniRoute Docker instance
+    "omniroute_api_key": "",   # only needed if your OmniRoute setup requires one
+    "omniroute_model": "gpt-4o-mini",  # any model id configured in your OmniRoute dashboard that supports tool calling
+    "avatar_enabled": True,    # floating always-on-top talking-head overlay (avatar_ui.py)
     "session_timeout": 8,      # seconds Nexus stays "awake" after a phrase before needing the wake word again
     "volume_step": 10,
     "brightness_step": 10,
